@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "TabFlow Capture",
+  "version": "1.0.0",
+  "description": "Organize abas abertas, colete trechos relevantes e envie dados selecionados para a sua API.",
+  "action": {
+    "default_title": "TabFlow Capture",
+    "default_popup": "ui/index.html"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "scripts/background.mjs",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "scripts/content-script.mjs"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; object-src 'self'; base-uri 'self';"
+  },
+  "icons": {}
+}

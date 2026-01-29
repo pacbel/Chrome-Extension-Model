@@ -1,0 +1,36 @@
+
+# Dependências e builds
+node_modules/
+.pnp
+.pnp.js
+.yarn/
+.next/
+out/
+dist/
+public/extension/next-assets/
+public/extension/scripts/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Ambiente
+.env*
+.env.local
+.env.production
+.env.development
+
+# Artefatos do sistema
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Logs
+*.log
+
+# Testes/coverage
+coverage/
+.nyc_output/
