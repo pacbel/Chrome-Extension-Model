@@ -1,4 +1,4 @@
-import type { ApiDataPayload, ChromeTab, ScrapedContent, SectionSelection } from '../shared/types';
+import type { ChromeTab, ExportedContent, ScrapedContent, SectionSelection } from '../shared/types';
 
 export interface WindowGroup {
   windowId: number;
@@ -35,8 +35,8 @@ export const createDefaultSelection = (): SectionSelection => ({
 export const applySectionSelection = (
   content: ScrapedContent,
   selection: SectionSelection
-): ApiDataPayload => {
-  const payload: ApiDataPayload = {
+): ExportedContent => {
+  const payload: ExportedContent = {
     tabUrl: content.tabUrl,
     collectedAt: content.collectedAt
   };

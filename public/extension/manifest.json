@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "TabFlow Capture",
   "version": "1.0.0",
-  "description": "Organize abas abertas, colete trechos relevantes e envie dados selecionados para a sua API.",
+  "description": "Organize abas abertas, colete trechos relevantes e exporte os dados selecionados de forma segura.",
   "action": {
     "default_title": "TabFlow Capture",
     "default_popup": "ui/index.html"

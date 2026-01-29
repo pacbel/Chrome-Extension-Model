@@ -2,7 +2,7 @@
   "name": "chrome-tab-scraper-extension",
   "version": "1.0.0",
   "private": true,
-  "description": "Extensão para Chrome com Next.js que organiza dados das abas e permite enviar conteúdo selecionado para uma API.",
+  "description": "Extensão para Chrome com Next.js que organiza dados das abas e facilita a exportação manual do conteúdo capturado.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

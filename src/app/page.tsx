@@ -393,7 +393,7 @@ const Page = () => {
           <div className="flex-1">
             <h1 className="text-lg font-semibold leading-tight text-slate-100">Scraper inteligente de abas</h1>
             <p className="mt-1 text-[12px] text-slate-400 leading-snug">
-              Visualize as abas abertas, selecione os dados relevantes e envie com segurança para a sua API.
+              Visualize as abas abertas, selecione os dados relevantes e exporte o conteúdo com segurança.
             </p>
           </div>
           <button

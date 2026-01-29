@@ -1,12 +1,9 @@
 import type {
-  ApiConfig,
-  ApiResult,
   ListTabsResponse,
   RuntimeMessage,
   RuntimeResponse,
   ScrapeContentRequest,
-  ScrapedContent,
-  SendToApiRequest
+  ScrapedContent
 } from '../shared/types';
 
 const CHROME_TIMEOUT_MS = 30_000;
@@ -126,41 +123,6 @@ const handleScrapeContent = async ({ tabId }: ScrapeContentRequest): Promise<Scr
   } satisfies ScrapedContent;
 };
 
-const handleSendToApi = async ({ payload, config }: SendToApiRequest): Promise<ApiResult> => {
-  const { endpoint, token } = config;
-  if (!endpoint) {
-    throw new Error('Endpoint da API é obrigatório.');
-  }
-
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), CHROME_TIMEOUT_MS);
-
-  try {
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(token ? { Authorization: `Bearer ${token}` } : {})
-      },
-      body: JSON.stringify(payload),
-      signal: controller.signal
-    });
-
-    const message = response.ok
-      ? 'Dados enviados com sucesso.'
-      : `Falha na API (${response.status}).`;
-
-    return {
-      ok: response.ok,
-      status: response.status,
-      message,
-      timestamp: new Date().toISOString()
-    } satisfies ApiResult;
-  } finally {
-    clearTimeout(timeout);
-  }
-};
-
 chrome.runtime.onMessage.addListener(
   (
     message: RuntimeMessage,
@@ -182,15 +144,6 @@ chrome.runtime.onMessage.addListener(
             }
             const content = await handleScrapeContent(payload);
             sendResponse({ ok: true, data: content });
-            break;
-          }
-          case 'TABFLOW_SEND_TO_API': {
-            const payload = message.payload as SendToApiRequest | undefined;
-            if (!payload) {
-              throw new Error('Payload inválido para envio à API.');
-            }
-            const result = await handleSendToApi(payload);
-            sendResponse({ ok: true, data: result });
             break;
           }
           default: {

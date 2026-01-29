@@ -6,7 +6,7 @@ const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
   title: 'TabFlow Capture',
-  description: 'Monitoramento inteligente das abas do Chrome com envio de dados para API.'
+  description: 'Monitoramento inteligente das abas do Chrome com exportação manual de dados.'
 };
 
 export default function RootLayout({

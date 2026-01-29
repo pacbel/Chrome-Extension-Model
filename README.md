@@ -1,13 +1,13 @@
 # TabFlow Capture
 
-Extensão para Chrome construída com Next.js e TypeScript para coletar dados das abas abertas, permitir seleção inteligente das informações e enviá-las para uma API externa.
+Extensão para Chrome construída com Next.js e TypeScript para coletar dados das abas abertas, permitir seleção inteligente das informações e exportá-las manualmente.
 
 ## Arquitetura
 
 - **Next.js (App Router)**: Interface principal exibida no popup da extensão, com foco em UX e responsividade.
 - **Tailwind CSS + Headless UI**: Composição rápida de componentes acessíveis com visual consistente.
 - **Content Script** (`src/extension/content-script.ts`): Responsável por executar a raspagem dentro da aba, extraindo metadados, títulos, links e bloco selecionado.
-- **Service Worker / Background** (`src/extension/background.ts`): Orquestra as mensagens, lista abas abertas e faz o envio das informações para a API.
+- **Service Worker / Background** (`src/extension/background.ts`): Orquestra as mensagens, lista abas abertas e oferece os dados capturados para a interface.
 - **Biblioteca compartilhada** (`src/lib`, `src/shared`): Tipos, utilidades de agrupamento de abas, seleção de seções e cliente para mensagens do Chrome.
 
 ## Estrutura de pastas
@@ -89,26 +89,17 @@ A partir do popup, na coluna esquerda, há a nova área **Consultar CEP**:
 - O resultado exibe logradouro, bairro, cidade, UF, complementos, DDD, IBGE e SIAFI.
 - Erros são exibidos logo abaixo do campo (CEP inválido, não encontrado ou falhas de rede).
 
-> A chamada consulta diretamente a API pública ViaCEP, sem necessidade de token.
-
-## Configurações de API
-
-Na interface da extensão:
-
-- Informe o endpoint HTTP que receberá os dados raspados.
-- (Opcional) Adicione um token Bearer para autenticação.
-- Use os toggles de “Dados para enviar” para definir quais seções (título, descrição, meta tags, etc.) serão incluídas no payload.
+> A chamada consulta diretamente o serviço público ViaCEP, sem necessidade de token.
 
 ## Observações importantes
 
 - O `content-script.ts` roda em todas as páginas (`<all_urls>`). Ajuste as permissões em `manifest.json` caso precise restringir.
 - O `background.ts` trata erros de comunicação (timeout, aba removida, response inválida) e retorna mensagens amigáveis para a UI.
-- O `fetch` no background utiliza `AbortController` com timeout de 30 segundos para evitar travamentos.
 
 ## Próximos passos sugeridos
 
-1. **Persistência opcional**: guardar preferências de seleção de seções e detalhes da API em `chrome.storage`.
-2. **Feedback visual avançado**: adicionar estados detalhados no envio (loading, retry). 
+1. **Persistência opcional**: guardar preferências de seleção de seções em `chrome.storage`.
+2. **Feedback visual avançado**: adicionar estados detalhados para ações de captura e exportação manual.
 3. **Testes automatizados**: usar Playwright ou Jest + Testing Library para cobrir fluxo do popup.
 4. **Controle de permissões**: permitir seleção manual de quais hosts serão escaneados.
 
